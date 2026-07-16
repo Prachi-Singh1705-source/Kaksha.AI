@@ -13,6 +13,10 @@ app.use(express.json());
 app.use(helmet());
 app.use(morgan("dev"));
 
+const studyRoutes = require("./routes/study.routes");
+
+app.use("/api/study", studyRoutes);
+
 app.get("/", (req, res) => {
   res.json({
     success: true,
